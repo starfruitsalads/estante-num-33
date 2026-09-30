@@ -78,6 +78,7 @@
         }
     });
 
+    // eso es comentario nuevo para commit
     document.querySelector('#search-input')?.addEventListener('focus', () => {
         const search = document.querySelector('#buscar');
         if (search) selectSection(search);

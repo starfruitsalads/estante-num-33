@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="estante 33°. Discos, hallazgos y alguna obsesión. Cognition, de Hoverboard Hooligans, en un concepto de edición en vinilo."
+    />
+    <meta name="theme-color" content="#121212" />
+    <title>estante 33° — Cognition</title>
+    <link rel="preload" as="image" href="images/vinyl-detail.webp" />
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+    <link rel="stylesheet" href="main-page.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar" aria-label="Menú lateral">
+      <a class="logo" href="#inicio" aria-label="estante 33 grados — Inicio">
+        <img
+          class="brand-logo"
+          src="images/logo.svg"
+          alt="33°"
+          width="1568"
+          height="752"
+        />
+        <span class="logo-name">estante</span>
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a class="navigation-link" href="#inicio" aria-current="location"
+          >Inicio</a
+        >
+        <a class="navigation-link" href="#buscar">Buscar</a>
+        <a class="navigation-link" href="#disco">La selección</a>
+        <a class="navigation-link" href="#detalles">La edición</a>
+      </nav>
+      <div class="sidebar-footer">
+        <img
+          class="brand-logo"
+          src="images/logo.svg"
+          alt="33°"
+          width="1568"
+          height="752"
+        />
+      </div>
+    </aside>
+
+    <main class="main-content" id="contenido">
+      <section class="store-hero" id="inicio" aria-labelledby="store-title">
+        <div class="store-background" aria-hidden="true"></div>
+        <div class="store-hero-content">
+          <h1 id="store-title">estante 33°</h1>
+          <p class="store-tagline">Ese disco que acabas recomendando.</p>
+          <a class="button" href="#disco">Ver catálogo</a>
+        </div>
+      </section>
+
+      <div class="page-content">
+        <form
+          class="catalog-search"
+          id="buscar"
+          role="search"
+          aria-label="Buscar vinilos"
+          action="#buscar"
+        >
+          <div class="search-field">
+            <svg
+              class="search-icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+            <input
+              id="search-input"
+              name="q"
+              type="search"
+              placeholder="Título o artista"
+              aria-label="Título o artista"
+              autocomplete="off"
+              required
+            />
+            <button class="search-button" type="submit">Buscar</button>
+          </div>
+          <p class="search-status" id="search-status" role="status"></p>
+          <a class="search-result" id="search-result" href="#disco" hidden
+            >Cognition <span>— Hoverboard Hooligans ↗</span></a
+          >
+        </form>
+
+        <div class="section-heading">
+          <p class="eyebrow">NUEVO LANZAMIENTO</p>
+          <span>VINILO 001</span>
+        </div>
+
+        <section class="song-theme" id="disco" aria-labelledby="song-title">
+          <div class="song-main">
+            <figure class="song-cover">
+              <img
+                src="images/cognition-vinyl.webp"
+                alt="Concepto de edición en vinilo de Cognition: disco negro con etiqueta cian y funda con la ciudad nocturna de la portada"
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+            </figure>
+            <div class="song-info">
+              <p class="eyebrow">HOVERBOARD HOOLIGANS</p>
+              <h2 id="song-title">Cognition</h2>
+              <p class="song-tagline">Nueva edición limitada en físico.</p>
+              <p class="record-format">
+                59.99 € <span aria-hidden="true">·</span> Vinilo negro
+                <span aria-hidden="true">·</span> Funda ilustrada
+              </p>
+
+              <div class="song-actions">
+                <a
+                  class="text-link"
+                  href="https://music.apple.com/us/album/cognition/6796747336?i=6796747337"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Escuchar Cognition en Apple Music (nueva pestaña)"
+                  >Escuchar el tema</a
+                >
+              </div>
+              <span class="edition-caption"
+                >Concepto de edición en vinilo.</span
+              >
+            </div>
+          </div>
+
+          <details class="edition-details" id="detalles">
+            <summary id="edition-toggle">
+              <span>Descripción</span
+              ><span class="edition-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="song-details">
+              <img
+                class="sleeve-detail"
+                src="images/cognition-cover.jpg"
+                alt="Detalle de la portada: edificios nocturnos y luces cian"
+                width="1600"
+                height="1600"
+                loading="lazy"
+              />
+              <div class="song-description">
+                <h3>De la portada a la etiqueta.</h3>
+                <p>
+                  "Cognition" es una pieza musical instrumental lanzada por el
+                  proyecto electrónico Hoverboard Hooligans. Al ser una canción
+                  de género lofi y electrónica instrumental, no cuenta con una
+                  letra o un mensaje hablado explícito
+                </p>
+              </div>
+
+              <div class="group-description">
+                <h3>El grupo.</h3>
+                <p>
+                  Hoverboard Hooligans es una formación musical que navega entre
+                  el pulso del synthwave, la estética cyberpunk y el pop
+                  electrónico alternativo. Su propuesta visual y sonora destaca
+                  por construir atmósferas nocturnas y urbanas cargadas de
+                  melancolía cibernética y ritmos sintéticos.
+                </p>
+                <p>
+                  Construyen su identidad alrededor de paisajes urbanos
+                  iluminados por neones cian, contrastados con la penumbra de la
+                  noche. Esta iconografía limpia y futurista se refleja
+                  directamente en sus artes conceptuales y lanzamientos en
+                  formato físico.
+                </p>
+                <p>
+                  Combinan sintetizadores envueltos en texturas analógicas con
+                  melodías directas que evocan velocidad, introspección y
+                  decadencia urbana.
+                </p>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <footer class="page-footer">
+          <span>© 2026 estante 33°</span>
+          <span>creado por<a href="/"> VIBE WEB STUDIO</a></span>
+        </footer>
+      </div>
+    </main>
+    <script src="function%20js/search.js"></script>
+    <script src="function%20js/navigation.js"></script>
+  </body>
+</html>

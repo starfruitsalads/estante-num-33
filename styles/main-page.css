@@ -7,7 +7,7 @@
     --color-border: #333333;
     --color-button: #ededed;
     --color-button-hover: #ffffff;
-    --font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     --sidebar-width: 204px;
     --page-padding: clamp(24px, 4vw, 64px);
     --content-width: 1380px;
@@ -46,6 +46,10 @@ img {
 
 h1, h2, h3, p, figure, dl, dd {
     margin: 0;
+}
+
+h1#store-title, .song-info h2, .song-description h3, .group-description h3 {
+    font-family: 'Montserrat', sans-serif;
 }
 
 ::selection {
@@ -247,6 +251,7 @@ h1, h2, h3, p, figure, dl, dd {
     line-height: 1.05;
     letter-spacing: -2px;
     text-align: center;
+    text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
 }
 
 .store-hero h1 span {
@@ -290,14 +295,15 @@ h1, h2, h3, p, figure, dl, dd {
 }
 
 .song-theme {
-    --song-accent: #34d399;
+    --song-accent: #64ece0;
     --song-text: #effbf8;
     --song-muted: #a0bab6;
     --song-border: #2b4642;
     padding: clamp(24px, 3.4vw, 48px);
     border: 1px solid var(--song-border);
-    border-radius: 20px;
-    background: radial-gradient(ellipse at 0% 0%, #113b35 0%, #112723 45%, #101c1a 100%);
+    border-radius: 35px;
+    background: linear-gradient(2deg, #24d5bd77 0%, #136b5f 50%, #080808 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     color: var(--song-text);
 }
 
@@ -324,8 +330,8 @@ h1, h2, h3, p, figure, dl, dd {
 
 .song-main {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: clamp(28px, 3.5vw, 48px);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 5vw, 60px);
     align-items: center;
 }
 
@@ -380,16 +386,39 @@ h1, h2, h3, p, figure, dl, dd {
     line-height: 1;
 }
 
-.record-format {
+.price-container {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    color: var(--song-muted);
-    font-size: 13px;
-    line-height: 1.4;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: rgba(36, 213, 188, 0.05);
+    border-left: 3px solid var(--song-accent);
 }
 
-.record-format span {
+.price-tag {
+    font-size: 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--song-accent);
+}
+
+.price-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--song-accent);
+}
+
+.price-format {
+    font-size: 13px;
     color: var(--song-muted);
 }
 
@@ -463,9 +492,15 @@ h1, h2, h3, p, figure, dl, dd {
 .song-description h3 {
     margin-bottom: 12px;
     font-size: 23px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.5px;
-    color: var(--song-accent);
+}
+
+.group-description h3{
+    margin-bottom: 12px;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
 }
 
 .sleeve-detail {
@@ -478,8 +513,16 @@ h1, h2, h3, p, figure, dl, dd {
 .song-description p {
     max-width: 620px;
     color: var(--song-muted);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
+}
+
+.group-description{
+    max-width: 620px;
+    color: var(--song-muted);
+    font-size: 16px;
+    line-height: 1.65;
+    grid-column: 1 / -1;
 }
 
 .catalog-search {
@@ -718,6 +761,16 @@ h1, h2, h3, p, figure, dl, dd {
 }
 
 @media (max-width: 1050px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
     .song-main {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -824,6 +877,10 @@ h1, h2, h3, p, figure, dl, dd {
     .song-tagline {
         max-width: 360px;
         font-size: 18px;
+    }
+
+    .record-format {
+        margin-top: 18px;
     }
 
     .song-actions {

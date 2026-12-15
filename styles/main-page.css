@@ -1055,3 +1055,138 @@ h1#store-title,
     grid-template-columns: 1fr;
   }
 }
+/* --- COLLAPSIBLE SIDEBAR --- */
+
+:root {
+    --sidebar-width: 240px;
+}
+
+.sidebar {
+    z-index: 20;
+    padding: 38px 20px 30px;
+    overflow: visible;
+    transition: transform 240ms ease;
+}
+
+.sidebar-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    padding-right: 44px;
+}
+
+.brand-logo {
+    width: 44px;
+}
+
+.logo-name {
+    font-size: 20px;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: transform 240ms ease, background var(--transition), border-color var(--transition);
+}
+
+.sidebar-toggle:hover {
+    background: var(--color-border);
+    border-color: var(--color-muted);
+}
+
+.sidebar-toggle svg {
+    transition: transform 240ms ease;
+}
+
+.navigation {
+    overflow-y: auto;
+}
+
+.main-content {
+    transition: margin-left 240ms ease;
+}
+
+/* Закрытое состояние (десктоп) */
+body[data-sidebar="closed"] .sidebar {
+    transform: translateX(-100%);
+}
+
+body[data-sidebar="closed"] .main-content {
+    margin-left: 0;
+}
+
+body[data-sidebar="closed"] .sidebar-toggle {
+    transform: translate(calc(100% + 36px), -50%);
+    background: var(--color-sidebar);
+}
+
+body[data-sidebar="closed"] .sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 1150px) {
+    :root {
+        --sidebar-width: 210px;
+    }
+
+    .logo {
+        flex-direction: row;
+    }
+
+    .logo .brand-logo {
+        width: 40px;
+    }
+
+    .logo-name {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        padding: 20px 22px;
+    }
+
+    .sidebar-header {
+        width: 100%;
+        justify-content: space-between;
+        padding-right: 0;
+    }
+
+    .sidebar-toggle {
+        position: static;
+        transform: none;
+    }
+
+    .sidebar-toggle svg {
+        transform: rotate(90deg);
+    }
+
+    body[data-sidebar="closed"] .sidebar,
+    body[data-sidebar="closed"] .sidebar-toggle {
+        transform: none;
+    }
+
+    body[data-sidebar="closed"] .sidebar-toggle svg {
+        transform: rotate(-90deg);
+    }
+
+    body[data-sidebar="closed"] .navigation {
+        display: none;
+    }
+}
+

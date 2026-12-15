@@ -1,42 +1,125 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="estante 33°. Discos, hallazgos y alguna obsesión. Cognition, de Hoverboard Hooligans, en un concepto de edición en vinilo."
-    />
-    <meta name="theme-color" content="#121212" />
-    <title>estante 33° — Cognition</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preload" as="image" href="images/vinyl-detail.webp" />
-    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
-    <link rel="stylesheet" href="styles/main-page.css" />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+          name="description"
+          content="estante 33°. Discos, hallazgos y alguna obsesión. Cognition, de Hoverboard Hooligans, en un concepto de edición en vinilo."
+  />
+  <meta name="theme-color" content="#121212" />
+  <title>estante 33° — Cognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/vinyl-detail.webp" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="stylesheet" href="styles/main-page.css" />
+</head>
 
-  <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <aside class="sidebar" aria-label="Menú lateral">
-      <a class="logo" href="#inicio" aria-label="estante 33 grados — Inicio">
-        <img
-          class="brand-logo"
-          src="images/logo.svg"
-          alt="33°"
-          width="1568"
-          height="752"
-        />
-        <span class="logo-name">estante</span>
-      </a>
-      <nav class="navigation" aria-label="Navegación principal">
-        <a class="navigation-link" href="#inicio" aria-current="location"
-          >Inicio</a
+<aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+  <div class="sidebar-header">
+    <a class="logo" href="#inicio" aria-label="estante 33 grados — Inicio">
+      <img
+              class="brand-logo"
+              src="images/logo.svg"
+              alt="33°"
+              width="1568"
+              height="752"
+      />
+      <span class="logo-name">estante</span>
+    </a>
+
+    <button
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Cerrar menú lateral"
+            aria-controls="sidebar"
+            aria-expanded="true"
+    >
+      <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="navigation" aria-label="Navegación principal">
+    <a class="navigation-link" href="#inicio" aria-current="location">Inicio</a>
+    <a class="navigation-link" href="#buscar">Buscar</a>
+    <a class="navigation-link" href="#disco">La selección</a>
+    <a class="navigation-link" href="#detalles">La edición</a>
+  </nav>
+
+  <div class="sidebar-accordion">
+    <p class="sidebar-accordion-title">Sobre estante 33°</p>
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <span class="accordion-label-more">Leer más</span>
+        <span class="accordion-label-less">Leer menos</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </summary>
+      <p class="accordion-content">
+        Curamos ediciones limitadas en vinilo de 180g con prensado audiófilo y
+        arte exclusivo. Cada lanzamiento incluye certificado numerado.
+      </p>
+    </details>
+  </div>
+
+  <div class="sidebar-footer">
+    <img
+            class="brand-logo"
+            src="images/logo.svg"
+            alt="33°"
+            width="1568"
+            height="752"
+    />
+  </div>
+</aside>
+
+
+
+<main class="main-content" id="contenido">
+  <section class="store-hero" id="inicio" aria-labelledby="store-title">
+    <div class="store-background" aria-hidden="true"></div>
+    <div class="store-hero-content">
+      <h1 id="store-title"><span>Edición coleccionista </span></h1>
+      <p class="store-tagline">Una obra maestra del synthwave, ahora en un formato tangible y estrictamente limitado.</p>
+      <a class="button" href="#disco">Descubrir edición</a>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <form
+            class="catalog-search"
+            id="buscar"
+            role="search"
+            aria-label="Buscar vinilos"
+            action="#buscar"
+    >
+      <div class="search-field">
+        <svg
+                class="search-icon"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
         >
         <a class="navigation-link" href="#buscar">Buscar</a>
         <a class="navigation-link" href="#disco">La selección</a>

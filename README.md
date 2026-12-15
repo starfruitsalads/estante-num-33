@@ -1,38 +1,59 @@
-# Estante 33°
+# estante 33°
 
-Лендинг магазина с одним концептом винилового издания: **Cognition — Hoverboard Hooligans**.
+Landing page conceptual de una tienda de vinilos centrada en una única edición de coleccionista: **Cognition — Hoverboard Hooligans**.
 
-Чистые HTML и CSS с небольшими скриптами поиска и навигации, без библиотек, сборки и внешних шрифтов. Откройте `index.html` через WebStorm → Open in Browser. Установка пакетов и сборка не нужны.
+Desarrollada con HTML5, CSS3 y Vanilla JavaScript modular (búsqueda, navegación y menú lateral), sin librerías externas ni procesos de compilación. Utiliza la fuente del sistema para el cuerpo de texto y **Montserrat** (Google Fonts) para los encabezados y el precio. Para visualizar el proyecto basta con abrir `index.html` directamente en el navegador (por ejemplo, desde WebStorm → *Open in Browser*), sin necesidad de instalar dependencias.
 
-## Файлы.       
+## Estructura de archivos
 
-- `index.html` — структура и тексты страницы.
-- `styles/main-page.css` — стили и адаптивная вёрстка.
-- `search.js` — поиск по названию и исполнителю единственной пластинки; показывает совпадение или сообщение без результатов.
-- `navigation.js` — выделение текущего раздела меню и открытие деталей при переходе по ссылке.
-- `images/logo.svg` — единый логотип 33° на основе Space Grotesk Bold; используется только в боковом меню и как favicon. На первом экране и в строке © название написано обычным текстом.
-- `images/cognition-cover.jpg` — оригинальная обложка Cognition.
-- `images/cognition-vinyl.webp` — концептуальный предметный макет пластинки с конвертом на основе оригинальной обложки.
-- `images/vinyl-detail.webp` — фотография для общего первого экрана; на странице показана монохромно через CSS.
-- `images/vinyl-hero.webp` — сохранённый макет из предыдущей версии; сейчас не используется.
+- `index.html` — estructura semántica y contenido de la página.
+- `styles/main-page.css` — estilos globales, temas de color, animaciones CSS y diseño adaptable (*responsive*).
+- `function js/search.js` — buscador del catálogo por título o artista; muestra la coincidencia encontrada o un mensaje cuando no hay resultados.
+- `function js/navigation.js` — resalta la sección activa en el menú (`aria-current="location"`) y despliega automáticamente el bloque de detalles al navegar hacia `#detalles`.
+- `function js/sidebar.js` — controla la apertura y el cierre del menú lateral mediante el atributo `data-sidebar` en `<body>` y actualiza los estados ARIA.
+- `images/logo.svg` — logotipo vectorial `33°` basado en Space Grotesk Bold; se utiliza en la cabecera y el pie del menú lateral, en el footer y como favicon.
+- `images/cognition-cover.jpg` — portada original de *Cognition*.
+- `images/cognition-vinyl.webp` — maqueta conceptual del vinilo de 180g con funda ilustrada basada en la portada original.
+- `images/vinyl-detail.webp` — fotografía de fondo de la sección principal (*hero*), estilizada en blanco y negro mediante CSS.
+- `images/vinyl-hero.webp` — maqueta conservada de una versión anterior (actualmente en desuso).
+- `images/Disco Vinyl GIF by Puerto Candelaria.gif` — animación GIF de un vinilo girando en la sección audiovisual.
+- `images/MingcuteSocialXLine.svg` y `images/StashSocialWhatsappSolid.svg` — iconos de redes sociales (X y WhatsApp) en el pie de página.
 
-Общие нейтральные цвета находятся в `:root`. Бирюзовые цвета песни объявлены только в `.song-theme`, поэтому изменение темы песни не меняет магазин, логотип и меню.
+## Funcionalidades y diseño
 
-Фоновая пластинка первого экрана закреплена при прокрутке через CSS `background-attachment: fixed`. На ширине до 1024px, сенсорных устройствах и при настройке уменьшения движения используется обычный фон.
+### Menú lateral desplegable y acordeón
+El menú lateral fijo cuenta con un botón junto al logotipo que permite ocultarlo y desplegarlo con una transición fluida, ampliando el área principal de contenido al cerrarse. Su fondo utiliza un degradado oscuro en tonos esmeralda en sintonía con la tarjeta del disco. Incluye además un bloque informativo (**Sobre estante 33°**) implementado como un acordeón nativo con `<details>` y `<summary>` (*Leer más / Leer menos*), sin necesidad de JavaScript.
 
-Поиск расположен перед подборкой. `Ver catálogo` ведёт к пластинке, а `Detalles de la edición` раскрывает описание обложки через нативные `<details>` и `<summary>` — мышью, клавиатурой и без JavaScript. Ссылка `Escuchar el tema` открывает песню в Apple Music. Все изображения хранятся локально в `images`.
+### Portada (*Hero*) y buscador
+La imagen de fondo del primer bloque permanece fija durante el desplazamiento mediante `background-attachment: fixed`. En pantallas de hasta `1024px`, dispositivos táctiles y sistemas con la preferencia `prefers-reduced-motion` activada, pasa a comportamiento estándar. El botón **Descubrir edición** desplaza la vista hasta el lanzamiento y el buscador situado antes de la ficha permite filtrar el catálogo.
 
-До ширины 1050px карточка переходит в одну колонку с крупной фотографией. На телефонах меню находится над первым экраном. Текущий раздел отмечен подчёркиванием и `aria-current="location"`; ссылка на `#detalles` автоматически открывает описание.
+### Ficha de la edición (`Cognition`)
+Los colores neutros generales se definen en `:root`, mientras que la paleta cian y esmeralda del disco está encapsulada en `.song-theme`. La tarjeta presenta el precio conceptual (`99.97 €`), el formato del prensado (180g), el enlace **Escuchar referencia digital** hacia Apple Music y el desplegable nativo **El Valor de la Edición**, accesible con ratón y teclado.
 
-Логотип переведён в векторные контуры: шрифт не нужно загружать в браузере. [Space Grotesk — официальный источник](https://github.com/floriankarsten/space-grotesk). Лицензия SIL OFL 1.1 сохранена в `images/logo-font-license.txt`.
+### Sección audiovisual y marquesina (*Marquee*)
+La sección **Experiencia Audiovisual** (`#multimedia`) incorpora:
+- Un titular animado en bucle continuo (**marquee**) construido únicamente con `@keyframes` en CSS, con degradado lateral mediante `mask-image`, pausa al pasar el cursor y soporte para `prefers-reduced-motion`.
+- Un vídeo incrustado de YouTube relacionado con el tema y el artista.
+- Un GIF temático de un disco de vinilo girando a 33 RPM.
 
-## Данные и обложка
+### Pie de página
+El *footer* incluye un formulario de suscripción a la newsletter, enlaces a redes sociales (X y WhatsApp), derechos de autor, créditos del estudio y el logotipo de la marca con acceso directo al inicio de la página.
 
-Оригинальная обложка, название, исполнитель, жанр и дата проверены через [публичный каталог Apple](https://itunes.apple.com/search?term=Hoverboard%20Hooligans%20Cognition&entity=song&limit=20).
+### Diseño adaptable y accesibilidad
+- A partir de `1050px` la tarjeta del vinilo pasa a una sola columna; a partir de `900px` la cuadrícula multimedia se apila verticalmente.
+- En pantallas móviles (`<= 760px`), el menú lateral se transforma en una cabecera superior colapsable.
+- Incluye enlace de salto al contenido (`.skip-link`), atributos `aria-label`, `aria-expanded`, `aria-controls` y `aria-current="location"`.
 
-- [Cognition в Apple Music](https://music.apple.com/us/album/cognition/6796747336?i=6796747337)
-- [Оригинал обложки](https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/d4/09/92d40909-8d2c-e1fc-3d4d-79c79c013a2c/1963624862807_cover.jpg/1600x1600bb.jpg)
+### Logotipo vectorial
+El logotipo `33°` está convertido a trazados vectoriales para no depender de la carga de la fuente en el navegador. [Space Grotesk — repositorio oficial](https://github.com/floriankarsten/space-grotesk). La licencia SIL OFL 1.1 se conserva en `images/logo-font-license.txt`.
 
-Длительность в каталоге: 168 750 мс. На странице характеристики записи заменены на описание концептуального предметного комплекта, чтобы акцент оставался на пластинке. Выпуск: 28.08.2026, Electronic, Single. Физическое виниловое издание, цена и наличие не заявлены.
+## Datos de referencia y créditos
 
-Фоновая фотография винила и предметный макет Cognition созданы с помощью ImageGen. Физическое издание показано как концепт, без утверждений о продаже и наличии. Оригинальная обложка Cognition загружена без изменения изображения.
+La portada original, el título, el artista, el género y la fecha de lanzamiento han sido verificados a través del [catálogo público de Apple](https://itunes.apple.com/search?term=Hoverboard%20Hooligans%20Cognition&entity=song&limit=20).
+
+- [Cognition en Apple Music](https://music.apple.com/us/album/cognition/6796747336?i=6796747337)
+- [Portada original en alta resolución](https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/d4/09/92d40909-8d2c-e1fc-3d4d-79c79c013a2c/1963624862807_cover.jpg/1600x1600bb.jpg)
+
+Duración registrada en el catálogo: `168 750 ms`. Fecha de lanzamiento: `28.08.2026`, género *Electronic* (*Single*). Tanto la edición física en vinilo como el precio y las unidades limitadas mostradas en la página forman parte de un concepto de diseño y no representan una oferta comercial real.
+
+La fotografía de fondo del vinilo y la maqueta del disco *Cognition* fueron generadas con ImageGen. La portada original se muestra sin modificaciones.
